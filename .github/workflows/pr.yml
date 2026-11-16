@@ -1,0 +1,28 @@
+---
+name: Validate Source Code
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install the project
+        run: uv sync --dev
+
+      - name: Install python...
+        uses: actions/setup-python@v3
+
+      - name: Install and Run pre-commit
+        uses: pre-commit/action@v3.0.1
